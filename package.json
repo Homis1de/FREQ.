@@ -1,0 +1,15 @@
+{
+  "name": "freq-music-network",
+  "version": "0.3.1",
+  "private": true,
+  "description": "FREQ — local music tracking and discovery prototype",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "check": "node --check public/app.js && node --check server.mjs && node --check music-api.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
