@@ -163,3 +163,25 @@
 @media(prefers-reduced-motion:reduce){#freqapp .music-hero-art>*{transition:none!important;transform:none!important}}#freqapp[data-motion=reduced] .music-hero-art>*{transition:none!important;transform:none!important}
 #freqapp .review-archive{margin-top:32px;border-top:1px solid var(--line);padding-top:20px}#freqapp .review-archive-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:14px 0}#freqapp .review-archive-item a{font-weight:800;justify-self:start}#freqapp .review-archive-item p{grid-column:1/-1;margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
 #freqapp:has(#fq-music:not([hidden])) .heading h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.045em}#freqapp .music-hero-copy>.music-link{font-size:14px;font-weight:700}#freqapp .music-hero-copy .music-link:hover{border-color:var(--lime)}#freqapp .music-review h3{margin-bottom:0}#freqapp .music-review .notice{margin:0}
+
+/* 0.9 refinement: restrained feedback, contrast and layout safety. */
+#freqapp .skip-link{position:fixed;left:12px;top:-90px;z-index:50;background:#d6ff00;color:#171914;padding:12px 16px;font-weight:800}#freqapp .skip-link:focus{top:10px}
+#freqapp .health-notice{padding:12px 16px;border-left:4px solid #b96a20;background:color-mix(in srgb,#d6ff00 12%,var(--paper));font-size:13px;line-height:1.5;margin:0 0 16px}
+#freqapp :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #657c00;outline-offset:3px}
+#freqapp[data-theme=dark] :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline-color:#d6ff00}
+#freqapp button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+#freqapp :is(input,textarea,select){color:var(--ink);min-width:0;font:inherit}#freqapp input::placeholder,#freqapp textarea::placeholder{color:#656a5e;opacity:1}#freqapp[data-theme=dark] input::placeholder,#freqapp[data-theme=dark] textarea::placeholder{color:#b7b9ad}
+#freqapp[data-theme=dark] .profile,#freqapp[data-theme=dark] .feature .solid{color:#171914}#freqapp[data-theme=dark] nav button:hover{color:#d6ff00}#freqapp[data-theme=dark] .song.on :is(.songtitle,.save,.trackinfo){color:#171914}
+#freqapp .heading>div,#freqapp .songmain>span,#freqapp .post>div,#freqapp .historyrow .meta,#freqapp .feature{min-width:0}#freqapp .heading h1,#freqapp .post h3,#freqapp .identity-banner h2,#freqapp .rank b,#freqapp .rank a{overflow-wrap:anywhere}
+#freqapp .thumb img,#freqapp .hero-cover img{animation:freq09-art-in .22s ease-out;object-fit:cover} @keyframes freq09-art-in{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+#freqapp .song:not(.on):hover,#freqapp .music-track:hover,#freqapp .historyrow:hover{background:color-mix(in srgb,var(--lime) 10%,var(--paper))}
+#freqapp .historyrow{transition:background .18s ease}#freqapp .post{position:relative;transition:background .18s ease,border-color .18s ease}#freqapp .post:focus-within,#freqapp .post:hover{border-top-color:#789500}
+#freqapp .post-actions button[aria-pressed=true],#freqapp .save[aria-pressed=true]{font-weight:800}#freqapp .post-actions button:active,#freqapp .save:active{transform:scale(.95)}
+#freqapp .user-menu{box-shadow:0 8px 18px #0002}#freqapp .user-menu button:hover,#freqapp .user-menu button:focus-visible{background:var(--lime);color:#171914}
+#freqapp .rankbar i{transition:width .28s ease-out}#freqapp .weekday:focus-within,#freqapp .weekday:hover{background:color-mix(in srgb,var(--lime) 10%,var(--paper))}
+#freqapp .bar nav button{transition:color .16s,background .16s}#freqapp .bar nav button:not(.on):hover{background:color-mix(in srgb,var(--lime) 13%,var(--paper))}
+#freqapp .feature h2{overflow-wrap:anywhere}#freqapp .post details[open] summary{font-weight:700}#freqapp .post details[open] form{animation:freq09-art-in .18s ease-out}
+#freqapp .toast{max-width:min(90vw,500px);overflow-wrap:anywhere;line-height:1.4}
+@media(max-width:600px){#freqapp .bar{display:grid;grid-template-columns:auto 1fr;grid-template-rows:44px 36px;height:80px;gap:0 10px;padding:0 12px}#freqapp .bar .nav-end{justify-self:end;grid-column:2;grid-row:1}#freqapp .bar nav{grid-column:1/-1;grid-row:2;justify-content:space-between;width:100%;height:36px;gap:2px}#freqapp .bar nav button{flex:0 0 auto;padding:7px 6px;white-space:nowrap}#freqapp .bar .user-menu{top:45px}#freqapp .heading{align-items:start;flex-wrap:wrap}#freqapp .subtitle{max-width:100%}#freqapp .post-actions button{min-height:34px}#freqapp .rank{min-width:0}#freqapp .rank>div{min-width:0}#freqapp .post details form{flex-wrap:wrap}#freqapp .post details input{flex-basis:130px}}
+@media(prefers-reduced-motion:reduce){#freqapp *,#freqapp *::before,#freqapp *::after{animation-duration:0.001ms!important;animation-iteration-count:1!important;transition-duration:0.001ms!important;scroll-behavior:auto!important}}
+#freqapp[data-motion=reduced] *,#freqapp[data-motion=reduced] *::before,#freqapp[data-motion=reduced] *::after{animation-duration:0.001ms!important;animation-iteration-count:1!important;transition-duration:0.001ms!important;scroll-behavior:auto!important}

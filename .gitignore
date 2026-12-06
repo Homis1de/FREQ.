@@ -9,3 +9,7 @@ freq-listening-history*.json
 *.local.json
 
 .freq-data/
+
+# Browser recovery exports and backups
+freq-recovery*.json
+freq-library*.json

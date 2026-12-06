@@ -1,4 +1,26 @@
-# FREQ 0.7 — Personal Signal
+# FREQ. — v0.9 / Refinement
+
+An independent music tracking and discovery application inspired by Last.fm. This is a stabilization release; the major visual and social overhaul is reserved for v1.0.
+
+## Upgrade (Windows)
+
+1. Stop FREQ (Ctrl+C). Extract the release ZIP. Copy the **contents** of `FREQ-v0.9` into `C:\VSCode\FREQ-Main` and replace the existing source files. Preserve `.git`, `.env`, `.freq-data`, and any private exports. Keep a backup before updating.
+2. No new dependencies or database migrations are required. Use Node.js 22.13 or newer.
+3. In the permanent repository folder, run `npm.cmd run check`, `npm.cmd test`, and `npm.cmd run dev`.
+4. Open http://localhost:3000 (same browser and origin as before). Refresh with Ctrl+F5. Sign in again after a server restart if using cloud mode. Confirm the footer says `ALPHA / 0.9 · REFINEMENT`.
+5. Check your profiles, library, cloud snapshot and artwork settings. Review staged files before committing: `git status`, `git add .`, `git --no-pager diff --cached --stat`, `git --no-pager diff --cached --name-only`. Never commit private data. Suggested commit: `fix: stabilize FREQ v0.9 and refine interface performance`. Then `git push`.
+
+## What changed
+
+See [CHANGELOG.md](CHANGELOG.md) for the v0.9 fixes, limitations, and v1.0 boundary. Library repair retains a recovery copy in browser storage when possible (`freq-recovery-v09`, account-scoped). Use Settings → Your data → Download recovery copy when available; it is private JSON, not the standard history-import format. Export your history before making changes or restoring a cloud snapshot. Cloud snapshots remain explicit replacement operations, not automatic syncing; private reviews remain browser-local. Supabase credentials are unchanged; no new SQL is required.
+
+## Cloud setup (only if not already configured)
+
+Use your existing Supabase project. Copy `.env.example` to `.env` only if no `.env` exists and set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` to the project URL and publishable/anon key. Do not use a secret/service-role key. For a new Supabase project, run `supabase/001_cloud.sql` once in SQL Editor. See the historical 0.6 cloud instructions below for details. The loopback development server is not production-ready. Cloud sessions are intentionally memory-only and expire or reset on restart.
+
+## Historical release notes
+
+## 0.7 — Personal Signal (historical)
 
 ## Upgrade from 0.6
 1. Stop your existing server. Copy the **contents** of the FREQ-v0.7 folder into your current repository (not the folder itself). Replace files when asked. Preserve `.git`, `.env` and `.freq-data`.
@@ -14,7 +36,7 @@ Routes: `/profile`, `/profile/edit`, `/settings`, `/signin`, `/signup` plus all 
 
 ## Previous setup and release notes
 
-# FREQ. — Alpha 0.6 / Cloud & Listening Lab
+## 0.6 — Cloud & Listening Lab (historical)
 
 ## Install
 Stop the server and copy the update into your existing Git working directory, preserving `.git` and `.freq-data`. Node.js >=22.13. No new npm packages. Run `npm.cmd run check`, `npm.cmd test`, `npm.cmd run dev`.
@@ -34,7 +56,7 @@ Overview now includes new artists first seen in your recorded history in the pas
 Nine automated tests passed, including cloud-account flows with mocked Supabase responses. UI smoke test passed in Chromium with mocked API/browser storage. Live Supabase connection, SQL execution and real RLS enforcement have not been verified against a real project. Review and test them before public use. `git status`, `git add .`, `git diff --cached --stat`, `git commit -m "feat: add Supabase cloud accounts and listening lab"`, `git push`.
 
 ## Previous release notes (historical)
-# FREQ. — Alpha 0.5 / Interface & Accounts
+## 0.5 — Interface & Accounts (historical)
 
 A Last.fm-inspired independent music discovery and listening analytics app, built with HTML, CSS, JavaScript, Node.js and SQLite. This release retains the previous features and adds real local user accounts and an editorial UI refresh.
 

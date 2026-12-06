@@ -21,3 +21,6 @@ Keep profile, edit profile, sign-in, sign-up and settings on separate routes. Pr
 
 ## 0.8
 Preserve dedicated `/music?kind=track|artist|album` routes and stable name-based links; keep the existing Discover hero. MusicBrainz index searches are bounded matches, not definitive artist identities or full discographies. Private reviews are browser/account-scoped and not included in cloud snapshots. Do not imply that community posts or profiles are public. Package updates with a single named top-level folder and preserve the user's cloud configuration and Git history.
+
+## 0.9 — Refinement
+Stability fixes only; preserve layout and cloud schema. Keep the shared `public/state.mjs` track-slot contract (six original starter tracks) and calendar-day helpers. Do not expose localhost publicly; retain Host validation and CSP. Prioritize existing user data and reject invalid snapshots before restore. Keep version strings in README, CHANGELOG, package and footer aligned. Reserve major redesign, expanded social infrastructure and new Labs features for 1.0.

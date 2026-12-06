@@ -1,12 +1,12 @@
 {
   "name": "freq-music-network",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "description": "FREQ \u2014 independent music tracking, discovery and cloud accounts",
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "check": "node --check public/app.js && node --check server.mjs && node --check music-api.mjs && node --check accounts.mjs && node --check cloud-accounts.mjs",
+    "check": "node --check public/app.js && node --check server.mjs && node --check music-api.mjs && node --check accounts.mjs && node --check cloud-accounts.mjs && node --check public/state.mjs",
     "test": "node --test"
   },
   "engines": {

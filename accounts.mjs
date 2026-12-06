@@ -18,12 +18,12 @@ export function createAccounts(path='.freq-data/accounts.sqlite'){
  return async(req,res,url)=>{try{
   const action=url.pathname.split('/').pop();if(req.method==='GET'&&action==='session')return reply(res,200,{user:publicUser(current(req))});
   if(req.method!=='POST')throw fail(405,'Method not allowed');
-  const origin=req.headers.origin;if(origin&&origin!==`http://${req.headers.host}`)throw fail(403,'Origin rejected');if(!String(req.headers['content-type']).startsWith('application/json'))throw fail(415,'Use JSON');
+  const origin=req.headers.origin;if(origin&&origin!==`http://${req.headers.host}`)throw fail(403,'Origin rejected');if(!/^application\/json(?:\s*;|$)/i.test(String(req.headers['content-type'])))throw fail(415,'Use JSON');
   const x=await body(req);
   if(action==='register'||action==='login'){
    const name=typeof x.username==='string'?x.username.trim().toLowerCase():'';const password=typeof x.password==='string'?x.password:'';
    if(!/^[a-z0-9_]{3,24}$/.test(name)||password.length<8||password.length>128)throw fail(400,'Use 3–24 letters, numbers or underscores and a password of 8–128 characters.');
-   const key=req.socket.remoteAddress||'local';let a=attempts.get(key)||{start:Date.now(),n:0};if(Date.now()-a.start>60000)a={start:Date.now(),n:0};if(++a.n>12)throw fail(429,'Too many attempts. Try again in a minute.');attempts.set(key,a);
+   const key=req.socket.remoteAddress||'local';for(const [k,v] of attempts)if(Date.now()-v.start>60000)attempts.delete(k);let a=attempts.get(key)||{start:Date.now(),n:0};if(Date.now()-a.start>60000)a={start:Date.now(),n:0};if(++a.n>12)throw fail(429,'Too many attempts. Try again in a minute.');attempts.set(key,a);
    let u=db.prepare('SELECT * FROM users WHERE username=?').get(name);
    if(action==='register'){if(u)throw fail(409,'Username already exists. Sign in instead.');const salt=randomBytes(16).toString('hex'),pw=(await derive(password,salt,64)).toString('hex'),id=randomBytes(16).toString('hex');try{db.prepare('INSERT INTO users VALUES (?,?,?,?,?)').run(id,name,salt,pw,JSON.stringify({...defaults,displayName:name}));}catch{throw fail(409,'Username already exists.')}u=db.prepare('SELECT * FROM users WHERE id=?').get(id);}
    else {const candidate=await derive(password,u?.salt||'missing-user-salt',64);if(!u||!timingSafeEqual(candidate,Buffer.from(u.password,'hex')))throw fail(401,'Incorrect username or password.');}
