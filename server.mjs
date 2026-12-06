@@ -2,7 +2,13 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { createMusicApi } from './music-api.mjs';
+import { createAccounts } from './accounts.mjs';
 const api = createMusicApi();
+import { cloudConfig, createCloudAccounts } from './cloud-accounts.mjs';
+try { process.loadEnvFile('.env'); } catch (e) { if(e.code!=='ENOENT')throw e; }
+const config=cloudConfig();
+const accounts = config ? createCloudAccounts(config) : createAccounts();
+console.log(config?'FREQ account mode: Supabase cloud':'FREQ account mode: local SQLite (no .env configuration)');
 
 const files = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
@@ -12,11 +18,12 @@ const files = new Map([
 ]);
 const port = Number(process.env.PORT || 3000);
 const server = createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  if(url.pathname.startsWith('/api/account/')) return accounts(req,res,url);
   if (!['GET', 'HEAD'].includes(req.method)) {
     res.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
   }
-  const url = new URL(req.url, 'http://localhost');
   const path = url.pathname;
   if (path.startsWith('/api/')) {
     try { const data = await api(url); res.writeHead(200, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}).end(JSON.stringify(data)); }
@@ -24,7 +31,7 @@ const server = createServer(async (req, res) => {
     return;
   }
   if (path === '/favicon.ico') { res.writeHead(204).end(); return; }
-  const file = files.get(path);
+  const file = files.get(path) || (['/overview','/discover','/community','/charts','/library','/settings','/profile','/signin','/signup','/profile/edit','/music'].includes(path) ? files.get('/') : null);
   if (!file) { res.writeHead(404).end('Not found'); return; }
   try {
     const data = await readFile(new URL('./public/' + file[0], import.meta.url));

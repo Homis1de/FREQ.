@@ -7,3 +7,5 @@ dist/
 # Personal music history exports and local data
 freq-listening-history*.json
 *.local.json
+
+.freq-data/
